@@ -91,10 +91,10 @@ def download_file(outputdir, url, filename=None, md5hash=None, progress=True):
             f.seek(0)
             if isgzfile:
                 print('Decompressing (gz) downloaded file')
-                ftmp = GzipFile(f.name, 'rb')
+                ftmp = GzipFile(fileobj=f)
             elif iszipfile:
                 print('Decompressing (zip) downloaded file')
-                ftmp = ZipFile(f.name, 'rb')
+                ftmp = ZipFile(fileobj=f)
             # Windows is not happy with copying f, so we need to read and
             #   write everything in the output file.
             else:
